@@ -8,58 +8,39 @@ A lightweight open-source web font with the **official currency symbols** for Gu
 | UAE Dirham | 🇦🇪 UAE | AED | `U+E002` | `U+20C3` (Unicode 18, Sept 2026) |
 | Saudi Riyal | 🇸🇦 Saudi Arabia | SAR | `U+E003` | — |
 
-All symbols are sourced from their official central bank SVG releases. The font is built in three weights — **Light**, **Regular**, and **Bold** — each under **1.2KB** as WOFF2.
+All symbols are sourced from their official central bank SVG releases. The font is under **1.2KB** as WOFF2.
 
 ---
 
 ## Files
 
 ```
-fonts/
-├── GCCCurrencyFont-Light.woff2     # ~1.1KB
-├── GCCCurrencyFont-Light.otf
-├── GCCCurrencyFont-Regular.woff2   # ~1.1KB
-├── GCCCurrencyFont-Regular.otf
-├── GCCCurrencyFont-Bold.woff2      # ~1.1KB
-└── GCCCurrencyFont-Bold.otf
+GCCCurrencyFont.woff2   # ~1.1KB — web use
+GCCCurrencyFont.otf     # desktop / print
+GCCCurrencyFont.ttf     # legacy compatibility
 ```
 
 ---
 
 ## Quick Start
 
-### 1. Self-host the fonts
+### 1. Self-host the font
 
-Copy the `.woff2` files into your project's public fonts directory, e.g. `/public/fonts/`.
+Copy `GCCCurrencyFont.woff2` into your project's public fonts directory, e.g. `/public/fonts/`.
 
-### 2. Declare the `@font-face` rules
+### 2. Declare the `@font-face` rule
 
 ```css
 @font-face {
   font-family: "GCCCurrencyFont";
-  font-weight: 300;
-  src: url("/fonts/GCCCurrencyFont-Light.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "GCCCurrencyFont";
-  font-weight: 400;
-  src: url("/fonts/GCCCurrencyFont-Regular.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "GCCCurrencyFont";
-  font-weight: 700;
-  src: url("/fonts/GCCCurrencyFont-Bold.woff2") format("woff2");
+  src: url("/fonts/GCCCurrencyFont.woff2") format("woff2");
   font-display: swap;
 }
 ```
 
 ### 3. Use in HTML
 
-Each symbol is an empty `<span>` with the currency font applied and the correct character code:
+Each symbol is a `<span>` with the currency font applied and the correct character code:
 
 ```html
 <!-- Omani Rial (OMR) -->
@@ -80,7 +61,7 @@ Each symbol is an empty `<span>` with the currency font applied and the correct 
 
 ```html
 <style>
-  .currency { font-family: "GCCCurrencyFont"; font-weight: 700; }
+  .currency { font-family: "GCCCurrencyFont"; }
 </style>
 
 <p>
@@ -93,9 +74,9 @@ Each symbol is an empty `<span>` with the currency font applied and the correct 
 ```tsx
 // components/CurrencySymbol.tsx
 const SYMBOLS: Record<string, string> = {
-  OMR: "\uE001",
-  AED: "\uE002",
-  SAR: "\uE003",
+  OMR: "",
+  AED: "",
+  SAR: "",
 };
 
 interface Props {
@@ -127,20 +108,7 @@ export function CurrencySymbol({ currency, className }: Props) {
 /* app/globals.css */
 @font-face {
   font-family: "GCCCurrencyFont";
-  font-weight: 300;
-  src: url("/fonts/GCCCurrencyFont-Light.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "GCCCurrencyFont";
-  font-weight: 400;
-  src: url("/fonts/GCCCurrencyFont-Regular.woff2") format("woff2");
-  font-display: swap;
-}
-@font-face {
-  font-family: "GCCCurrencyFont";
-  font-weight: 700;
-  src: url("/fonts/GCCCurrencyFont-Bold.woff2") format("woff2");
+  src: url("/fonts/GCCCurrencyFont.woff2") format("woff2");
   font-display: swap;
 }
 ```
@@ -167,9 +135,9 @@ module.exports = {
 Then use:
 
 ```html
-<span class="font-gcc font-bold">&#xE001;</span> 522.000
-<span class="font-gcc font-bold">&#xE002;</span> 3,499.00
-<span class="font-gcc font-bold">&#xE003;</span> 5,999.00
+<span class="font-gcc">&#xE001;</span> 522.000
+<span class="font-gcc">&#xE002;</span> 3,499.00
+<span class="font-gcc">&#xE003;</span> 5,999.00
 ```
 
 ### Vue / Nuxt
@@ -183,7 +151,7 @@ Then use:
 </template>
 
 <script setup lang="ts">
-const symbols = { OMR: "\uE001", AED: "\uE002", SAR: "\uE003" };
+const symbols = { OMR: "", AED: "", SAR: "" };
 const props = defineProps<{ currency: "OMR" | "AED" | "SAR"; amount: string }>();
 const symbol = computed(() => symbols[props.currency]);
 </script>
@@ -199,9 +167,9 @@ const symbol = computed(() => symbols[props.currency]);
 
 | Currency | HTML Entity | JS String | CSS `content` | Future Unicode |
 |---|---|---|---|---|
-| OMR — Omani Rial | `&#xE001;` | `"\uE001"` | `"\E001"` | `&#x20C4;` (Sept 2026) |
-| AED — UAE Dirham | `&#xE002;` | `"\uE002"` | `"\E002"` | `&#x20C3;` (Sept 2026) |
-| SAR — Saudi Riyal | `&#xE003;` | `"\uE003"` | `"\E003"` | — |
+| OMR — Omani Rial | `&#xE001;` | `""` | `"\E001"` | `&#x20C4;` (Sept 2026) |
+| AED — UAE Dirham | `&#xE002;` | `""` | `"\E002"` | `&#x20C3;` (Sept 2026) |
+| SAR — Saudi Riyal | `&#xE003;` | `""` | `"\E003"` | — |
 
 ### Migrating to Unicode 18.0 (September 2026)
 
