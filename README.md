@@ -1,6 +1,6 @@
-# GCC Currency Font
+# GCC Currency Symbols
 
-A lightweight open-source web font containing the **official currency symbols** for Gulf Cooperation Council (GCC) countries — ready to use today, before Unicode 18.0 ships in September 2026.
+A lightweight open-source web font with the **official currency symbols** for Gulf Cooperation Council (GCC) countries — ready to use today, before Unicode 18.0 ships in September 2026.
 
 | Currency | Country | Code | PUA Codepoint | Future Unicode |
 |---|---|---|---|---|
